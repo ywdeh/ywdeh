@@ -22,7 +22,7 @@ export default [
     {
         text: [
             'Each one of them can be dyed and give drastically different vibe: let it be winter or autumn, spring or summer, mystical forest or give it a complete stone look',
-            'Since its vector, changing colors is as easy as dragging sliders around!',
+            'Since it's vector, changing colors is as easy as dragging sliders around!',
         ],
     },
     {

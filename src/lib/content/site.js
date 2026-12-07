@@ -8,7 +8,7 @@ export const site = {
     description:
         "Every project has a feeling it's reaching for. I help that feeling become visible - in web, game UIs, branding, and anywhere else",
     name: 'Danya Hedwy',
-    role: 'graphic & visual design',
+    role: 'graphic & product designer',
     signature: 'hedwy',
     avatar: '/avatar.png',
     email: 'itshedwy@icloud.com',
