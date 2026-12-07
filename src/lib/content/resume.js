@@ -9,7 +9,7 @@ export const resume = {
         work: { title: 'selected work on site', stars: 'footer_end' },
     },
     name: 'Danya (Hedwy) Smirnov',
-    role: 'graphic & product designer, support specialist',
+    role: 'graphic & product designer',
     location: 'Novi Sad, Serbia',
     lead: 'Freelancing my way through life since 2019',
     links: [
