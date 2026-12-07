@@ -68,14 +68,6 @@ export const resume = {
                 'print package: posters, banners, price tags, digital and physical menus',
             ],
         },
-        {
-            place: 'Lensa',
-            role: 'support specialist',
-            dates: ['jan 2024', 'jul 2024'],
-            points: [
-                'live chat support for photographers on the platform, from product and technical questions to onboarding and site building',
-            ],
-        },
     ],
     work: ['paladins_concept', 'morroworld', 'ollie', 'palia_concept', 'dino_cafe', 'routes_and_journeys'],
     projects: [
