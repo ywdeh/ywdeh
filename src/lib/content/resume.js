@@ -77,6 +77,12 @@ export const resume = {
             label: 'patter.hedwy.art',
             text: 'an immersive text editor with ambient customization, designed and built with sveltekit and tailwind',
         },
+        {
+            name: 'Music',
+            href: 'https://music.hedwy.art',
+            label: 'music.hedwy.art',
+            text: "a live tracker of what I'm listening to, pulled straight from my spotify, built as a test of api interactions",
+        },
     ],
     skills: [
         {
