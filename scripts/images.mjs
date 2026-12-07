@@ -91,7 +91,8 @@ const referenced = [
 ];
 for (const slug of Object.keys(cases)) {
     const { default: blocks } = await import(`../src/lib/content/cases/${slug}.js`);
-    for (const block of blocks) referenced.push(block.image, ...(block.slider ?? []).map(({ src }) => src));
+    for (const block of blocks)
+        referenced.push(block.image, block.showcase?.src, ...(block.slider ?? []).map(({ src }) => src));
 }
 const missing = [...new Set(referenced.filter((src) => src && !existsSync(`static${src}`)))];
 if (missing.length) {

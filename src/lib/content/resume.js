@@ -11,7 +11,7 @@ export const resume = {
     name: 'Danya (Hedwy) Smirnov',
     role: 'graphic & product designer',
     location: 'Novi Sad, Serbia',
-    lead: 'Freelancing my way through life since 2019. The digital space is all dry, so I bring atmosphere and a little cinematic touch to it',
+    lead: 'Freelancing my way through life since 2019, giving screens a bit more atmosphere and a little cinematic touch',
     links: [
         { label: new URL(site.url).host, href: site.url },
         { label: site.email, href: `mailto:${site.email}` },
@@ -38,15 +38,16 @@ export const resume = {
                 'a game community and dedicated server with up to 40 concurrent players and almost 1000 people on discord',
                 "wrote over 100 custom features on the server's scripting engine to make the game calmer and more immersive",
                 'branding, socials and advertising design, discord bot development',
-                'team leading, recruiting, moderation and technical administration',
+                'team leading, recruiting, moderation, technical administration, technical and customer support',
             ],
         },
         {
             place: 'Firestorm Servers',
-            role: 'translator, volunteer',
+            role: 'translator & technical support, volunteer',
             dates: ['mar 2022', 'present'],
             points: [
                 'english to russian translation of game updates and announcements for a large World of Warcraft private server community',
+                'technical support for players, from client and connection issues to account and in-game problems',
             ],
         },
         {
