@@ -11,7 +11,7 @@ export const resume = {
     name: 'Danya (Hedwy) Smirnov',
     role: 'graphic & product designer',
     location: 'Novi Sad, Serbia',
-    lead: 'Freelancing my way through life since 2019, giving screens a bit more atmosphere and a little cinematic touch',
+    lead: 'Freelancing my way through life since 2019',
     links: [
         { label: new URL(site.url).host, href: site.url },
         { label: site.email, href: `mailto:${site.email}` },

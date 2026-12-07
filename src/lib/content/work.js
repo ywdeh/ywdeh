@@ -64,16 +64,6 @@ export const cases = {
         client: 'Ollie',
         alt: 'ollie tour website, a gothic logo over a red lit concert crowd',
     },
-    patter: {
-        title: 'ambient text editor',
-        client: 'Patter',
-        alt: 'patter logo over a blurred candle lit desk, with start writing and get desktop app buttons',
-    },
-    music: {
-        title: 'live listening hub',
-        client: 'Music',
-        alt: 'music hub showing the song playing now with an orange sunset cover',
-    },
     hedwy_portfolio: {
         title: 'portfolio ui kit',
         client: 'personal',
@@ -88,8 +78,6 @@ export const selected_work = [
         minutes: 8,
         pan: true,
     },
-    { slug: 'patter', cover: '/patter/cover.webp', minutes: 3 },
-    { slug: 'music', cover: '/music/cover.webp', minutes: 4 },
     { slug: 'routes_and_journeys', cover: '/routes_and_journeys/emblem.webp', minutes: 2 },
     { slug: 'morroworld', cover: '/morroworld/landing.webp', minutes: 2 },
     { slug: 'palia_concept', cover: '/palia_concept/hotbar.webp', minutes: 1 },
