@@ -1,7 +1,6 @@
 <script>
     import { fade } from 'svelte/transition';
-    import { pan_zoom, unzoom_before_close } from '$lib/actions/pan_zoom.js';
-    import { labels } from '$lib/content/labels.js';
+    import { pan_zoom, unzoom_before_close } from '$lib/actions/pan_zoom.js';    import { labels } from '$lib/content/labels.js';
     import { context_menu, menus } from '$lib/context_menu';
     import { image_flight } from '$lib/controllers/image_flight.svelte.js';
     import { strokes } from '$lib/geometry/strokes.js';

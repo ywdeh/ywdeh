@@ -3,7 +3,7 @@
     import { pushState } from '$app/navigation';
     import { page } from '$app/state';
     import { labels } from '$lib/content/labels.js';
-    import { projects } from '$lib/content/projects.js';
+    import { projects, shots_shown } from '$lib/content/projects.js';
     import { page_title, section } from '$lib/content/site.js';
     import { context_menu, ContextMenu, enabled as menu_enabled, menus, page_link } from '$lib/context_menu';
     import { cases, selected_work } from '$lib/content/work.js';
@@ -35,6 +35,7 @@
     let intro = $state();
     let content;
     let gallery = $state();
+    let shot = $state(null);
     let mounted = $state(false);
     let content_ready = $state(true);
     let arrival_timer;
@@ -93,7 +94,7 @@
 <main
     bind:this={main}
     data-reveal
-    inert={!!(picture || view.slug)}
+    inert={!!(picture || view.slug || shot)}
     use:context_menu={menus.page()}
     class="min-h-dvh w-full overflow-x-clip px-page-x py-page-y opacity-0"
 >
@@ -130,12 +131,20 @@
 
             <Section {...section('personal-projects')}>
                 {#each projects as project (project.name)}
-                    <ProjectCard {...project} />
+                    <ProjectCard
+                        {...project}
+                        shots={shots_shown ? project.shots : []}
+                        open={(picked, origin) => (shot = { ...picked, title: project.name, origin })}
+                    />
                 {/each}
             </Section>
 
             <Section {...section('gallery')}>
-                <GalleryGrid bind:this={gallery} open={(name) => go({ gallery: name })} open_case={(slug) => go({ slug })} />
+                <GalleryGrid
+                    bind:this={gallery}
+                    open={(name) => go({ gallery: name })}
+                    open_case={(slug) => go({ slug })}
+                />
             </Section>
 
             <SiteFooter />
@@ -159,6 +168,16 @@
         origin={arrived ? undefined : gallery_image}
         close={() => go(HOME)}
     />
+{:else if shot}
+    <ImageViewer
+        src={shot.src}
+        alt={shot.alt}
+        width={image_info(shot.src)?.width}
+        height={image_info(shot.src)?.height}
+        title={shot.title}
+        origin={shot.origin}
+        close={() => (shot = null)}
+    />
 {:else if case_entry}
     {#key view.slug}
         <CasePanel
@@ -179,7 +198,9 @@
                 {:catch}
                     <p class="ink-soft text-ui">
                         {labels.case_failed}
-                        <a href={view_path(view)} data-sveltekit-reload class="underline">{labels.case_retry}</a>
+                        <a href={view_path(view)} data-sveltekit-reload class="underline"
+                            >{labels.case_retry}</a
+                        >
                     </p>
                 {/await}
             {/if}

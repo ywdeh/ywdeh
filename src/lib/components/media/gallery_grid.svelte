@@ -28,6 +28,7 @@
                     data-picture={name}
                     style="--ratio: {info.width / info.height}"
                     kind="picture"
+                    captioned={false}
                     src={item.full ?? item.src}
                     thumbnail={item.src}
                     alt={item.alt ?? entry.alt}

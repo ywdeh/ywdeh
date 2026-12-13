@@ -46,6 +46,9 @@
         position: absolute;
         left: calc(50% - var(--badge-size) / 2);
         bottom: calc(var(--badge-size) / -2);
+        clip-path: inset(
+            -100% -100% calc(var(--badge-size) / 2 - var(--badge-floor, var(--badge-size) / 2)) -100%
+        );
         z-index: var(--level-float);
         width: var(--badge-size);
         height: var(--badge-size);
@@ -72,6 +75,7 @@
         place-items: center;
         height: 100%;
         border-radius: 9999px;
+        corner-shape: round;
         background: var(--color-surface);
         color: var(--color-ink);
         opacity: var(--badge-idle-opacity, 0);

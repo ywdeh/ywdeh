@@ -5,11 +5,13 @@
     import { context_menu, menus } from '$lib/context_menu';
     import { hover_intent } from '$lib/controllers/hover_intent.svelte.js';
     import { FRAME, frame_gap, project_frame } from '$lib/geometry/project_frame.js';
+    import { preload_image } from '$lib/media/images.js';
     import { motion_ms } from '$lib/motion/timing.js';
+    import WorkCard from '$lib/components/cards/work_card.svelte';
     import ArrowLink from '$lib/components/ui/arrow_link.svelte';
     import Range from '$lib/components/ui/range.svelte';
 
-    let { name, year, logo, links, description } = $props();
+    let { name, year, logo, links, description, shots = [], open } = $props();
 
     let card;
     let label;
@@ -106,17 +108,35 @@
             {/if}
         </div>
 
-        <div class="description ink-soft min-h-0 w-full flex-1 text-ui">
-            <div class="flex max-w-[46ch] flex-col gap-copy">
+        <div class="description flex min-h-0 w-full flex-1 flex-col gap-copy text-ui">
+            <div class="ink-soft flex max-w-[46ch] flex-col gap-copy">
                 {#each description as paragraph, index (index)}<p>{paragraph}</p>{/each}
             </div>
+            {#if shots.length}
+                <div class="flex gap-grid pt-inline">
+                    {#each shots as shot (shot.src)}
+                        <WorkCard
+                            class="shot"
+                            kind="picture"
+                            captioned={false}
+                            src={shot.src}
+                            thumbnail={shot.thumbnail}
+                            alt={shot.alt}
+                            preload={() => preload_image(shot.src)}
+                            onclick={(event) => open?.(shot, event.currentTarget.querySelector('img'))}
+                        />
+                    {/each}
+                </div>
+            {/if}
         </div>
     </div>
 
     <div bind:this={label} class="project_links flex w-fit items-center gap-control px-inline text-2xl">
         {#each links as link, index (link.href)}
             {#if index > 0}<span class="ink-faint" aria-hidden="true">-</span>{/if}
-            <ArrowLink href={link.href} external
+            <ArrowLink
+                href={link.href}
+                external
                 aria-label="{name} {link.label}"
                 menu={menus.link(link)}
                 class="min-w-0"
@@ -157,6 +177,10 @@
 
     .description {
         text-wrap: pretty;
+    }
+
+    .description :global(.shot) {
+        width: calc(var(--height-shot) * 3 / 2);
     }
 
     .project_links {

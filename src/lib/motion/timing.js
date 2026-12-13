@@ -1,4 +1,4 @@
-import { cubicInOut, cubicOut } from 'svelte/easing';
+import { cubicOut } from 'svelte/easing';
 
 export function reduced_motion() {
     return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,5 +22,5 @@ export function overlay_pace() {
 }
 
 export function flight_pace() {
-    return { duration: motion_ms('--duration-flight'), easing: cubicInOut };
+    return { duration: motion_ms('--duration-flight'), easing: cubicOut };
 }

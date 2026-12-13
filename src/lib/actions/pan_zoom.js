@@ -254,8 +254,7 @@ export function pan_zoom(viewport) {
     }
 
     resets.set(viewport, () => {
-        viewport.inert = true;
-        reset_zoom();
+        viewport.inert = true;        reset_zoom();
         const transition = layer
             .getAnimations()
             .find(({ transitionProperty }) => transitionProperty === 'transform');

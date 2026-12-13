@@ -1,4 +1,12 @@
 export const manifest = {
+    "/projects/music_now.webp": {"width":1080,"height":720,"color":"#2a1100"},
+    "/projects/music_now_thumb.webp": {"width":324,"height":216,"color":"#291100"},
+    "/projects/music_top.webp": {"width":1080,"height":720,"color":"#0e122e"},
+    "/projects/music_top_thumb.webp": {"width":324,"height":216,"color":"#10122d"},
+    "/projects/patter_editor.webp": {"width":1350,"height":900,"color":"#270f01"},
+    "/projects/patter_editor_thumb.webp": {"width":324,"height":216,"color":"#271001"},
+    "/projects/patter_home.webp": {"width":1350,"height":900,"color":"#291101"},
+    "/projects/patter_home_thumb.webp": {"width":324,"height":216,"color":"#2a1202"},
     "/routes_and_journeys/branches.webp": {"width":2800,"height":878,"color":"#e5e9ad"},
     "/routes_and_journeys/emblem.webp": {"width":2800,"height":2100,"color":"#313d01","variants":[["/sizes/routes_and_journeys/emblem-640.webp",640],["/sizes/routes_and_journeys/emblem-960.webp",960],["/sizes/routes_and_journeys/emblem-1280.webp",1280],["/sizes/routes_and_journeys/emblem-1920.webp",1920]]},
     "/routes_and_journeys/outlines.webp": {"width":2800,"height":2100,"color":"#232323"},

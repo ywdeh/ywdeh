@@ -20,6 +20,7 @@
         client,
         minutes,
         pan = false,
+        captioned = true,
         onclick,
         preload,
         menu,
@@ -106,10 +107,15 @@
     {...rest}
     class="work_card tinted relative isolate {classes}"
     class:hovered={hovered || revealed || holds(figure)}
+    class:bare={picture && !captioned}
     style:--tint={image_color(src) ?? image_color(thumbnail)}
     {...intent}
     onpointermove={follow}
-    use:context_menu={menu && { items: menu, outline: true, lit: () => hovered || revealed || focused || holds(figure) }}
+    use:context_menu={menu && {
+        items: menu,
+        outline: true,
+        lit: () => hovered || revealed || focused || holds(figure),
+    }}
 >
     <button
         type="button"
@@ -124,11 +130,11 @@
         onblur={() => (focused = false)}
         onpointerdown={preload}
         {onclick}
-        aria-label={picture ? `${title} — ${client}` : undefined}
+        aria-label={picture && captioned ? `${title}, ${client}` : undefined}
         class="trigger own_outline relative level-raised flex w-full flex-col gap-copy text-left text-ui"
     >
         <span class="relative block">
-            <span class="preview block overflow-hidden rounded-card bg-placeholder">
+            <span class="preview squircle-clip block overflow-hidden rounded-card bg-placeholder">
                 <img
                     use:queued={shown}
                     {alt}
@@ -147,11 +153,11 @@
             <HoverBadge kind={picture ? 'zoom' : 'open'} host={figure} />
         </span>
 
-        {#if picture}
+        {#if picture && captioned}
             <span class="caption fades live_tint ink-muted block truncate">
                 {client === 'personal' ? title : client}
             </span>
-        {:else}
+        {:else if !picture}
             <span class="caption flex justify-between gap-copy">
                 <span class="live_tint truncate">{title}</span>
                 <span class="reading live_tint ink-muted whitespace-nowrap">
@@ -173,6 +179,10 @@
         --badge-idle-opacity: 1;
     }
 
+    figure.bare {
+        --badge-floor: var(--outline-spread);
+    }
+
     figure:is(.hovered, :focus-within),
     figure:has(> .trigger:is(:active, :global(.is_pressed))) {
         --outline-shown: 1;
@@ -191,20 +201,16 @@
 
     figure:is(.hovered, :focus-within)::before {
         inset: calc(-1 * var(--outline-spread));
-        border-radius: calc(var(--radius-card) + var(--outline-spread));
+        border-radius: calc(var(--radius-card) + var(--outline-spread) * var(--squircle-offset));
     }
 
     figure:has(> .trigger:is(:active, :global(.is_pressed)))::before {
         inset: calc(-1 * var(--outline-press));
-        border-radius: calc(var(--radius-card) + var(--outline-press));
-    }
-
-    .preview {
-        clip-path: inset(0 round var(--radius-card));
+        border-radius: calc(var(--radius-card) + var(--outline-press) * var(--squircle-offset));
     }
 
     .trigger:is(:active, :global(.is_pressed)) .preview {
-        clip-path: inset(var(--press-inset) round var(--radius-card));
+        --clip-inset: var(--press-inset);
     }
 
     img {

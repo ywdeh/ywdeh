@@ -8,8 +8,7 @@
 
 <script>
     import { tick } from 'svelte';
-    import { fade } from 'svelte/transition';
-    import { swipe_to_close } from '$lib/actions/swipe_to_close.js';
+    import { fade } from 'svelte/transition';    import { swipe_to_close } from '$lib/actions/swipe_to_close.js';
     import { labels } from '$lib/content/labels.js';
     import { provide_case } from '$lib/media/case_context.js';
     import { image_info, picture_name } from '$lib/media/images.js';

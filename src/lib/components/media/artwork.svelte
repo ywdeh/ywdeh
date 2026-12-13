@@ -53,7 +53,7 @@
         aria-label={labels.enlarge(alt)}
         onclick={(event) => context.open(event.currentTarget.querySelector('img'))}
     >
-        <span class="clip">{@render picture()}</span>
+        <span class="clip squircle-clip">{@render picture()}</span>
         <HoverBadge kind="zoom" host={button} tinted={false} />
     </button>
 {:else}
@@ -75,12 +75,8 @@
         background-color: transparent;
     }
 
-    .zoomable .clip {
-        clip-path: inset(0 round var(--radius-card));
-    }
-
     .zoomable:is(:active, :global(.is_pressed)) .clip {
-        clip-path: inset(var(--press-inset) round var(--radius-card));
+        --clip-inset: var(--press-inset);
     }
 
     img {

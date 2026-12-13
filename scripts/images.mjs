@@ -41,7 +41,11 @@ function from_oklab(lightness, a, b) {
 }
 
 async function picture_color(file) {
-    const data = await sharp(file).resize(COLOR_SAMPLE, COLOR_SAMPLE, { fit: 'fill' }).ensureAlpha().raw().toBuffer();
+    const data = await sharp(file)
+        .resize(COLOR_SAMPLE, COLOR_SAMPLE, { fit: 'fill' })
+        .ensureAlpha()
+        .raw()
+        .toBuffer();
     const hues = Array.from({ length: HUE_BINS }, () => ({ a: 0, b: 0, count: 0 }));
     let lightness = 0;
     let count = 0;
@@ -63,7 +67,11 @@ async function picture_color(file) {
             .reduce((sum, bin) => ({ a: sum.a + bin.a, b: sum.b + bin.b, count: sum.count + bin.count })),
     );
     const top = spans.reduce((best, span) => (span.count > best.count ? span : best));
-    const color = from_oklab(lightness / count, top.count && top.a / top.count, top.count && top.b / top.count);
+    const color = from_oklab(
+        lightness / count,
+        top.count && top.a / top.count,
+        top.count && top.b / top.count,
+    );
     return `#${color.map(hex).join('')}`;
 }
 
@@ -85,18 +93,22 @@ async function variants_of(src, original_width, animated) {
 }
 
 const referenced = [
-    ...projects.map(({ logo }) => logo.src),
+    ...projects.flatMap(({ logo, shots = [] }) => [
+        logo.src,
+        ...shots.flatMap(({ src, thumbnail }) => [src, thumbnail]),
+    ]),
     ...selected_work.map(({ cover }) => cover),
     ...gallery.flatMap(({ src, full }) => [src, full]),
 ];
 for (const slug of Object.keys(cases)) {
     const { default: blocks } = await import(`../src/lib/content/cases/${slug}.js`);
-    for (const block of blocks)
-        referenced.push(block.image, ...(block.slider ?? []).map(({ src }) => src));
+    for (const block of blocks) referenced.push(block.image, ...(block.slider ?? []).map(({ src }) => src));
 }
 const missing = [...new Set(referenced.filter((src) => src && !existsSync(`static${src}`)))];
 if (missing.length) {
-    console.error(`Missing pictures referenced in src/lib/content:\n${missing.map((src) => `  static${src}`).join('\n')}`);
+    console.error(
+        `Missing pictures referenced in src/lib/content:\n${missing.map((src) => `  static${src}`).join('\n')}`,
+    );
     process.exit(1);
 }
 
@@ -129,7 +141,9 @@ for (const folder of folders) {
     }
 }
 
-const kept = new Set(entries.flatMap((line) => [...line.matchAll(/"(\/sizes\/[^"]+)"/g)].map(([, path]) => path)));
+const kept = new Set(
+    entries.flatMap((line) => [...line.matchAll(/"(\/sizes\/[^"]+)"/g)].map(([, path]) => path)),
+);
 if (existsSync('static/sizes')) {
     for (const file of readdirSync('static/sizes', { recursive: true })) {
         const path = `/sizes/${file.replaceAll('\\', '/')}`;

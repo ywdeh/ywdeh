@@ -40,6 +40,32 @@
     }
 }
 
+@utility squircle-clip {
+    --clip-inset: 0px;
+    --clip-radius: var(--radius-card);
+    --clip-bend: calc(var(--clip-radius) * var(--squircle-bend));
+    clip-path: shape(
+        from calc(var(--clip-inset) + var(--clip-radius)) var(--clip-inset),
+        hline to calc(100% - var(--clip-inset) - var(--clip-radius)),
+        curve to calc(100% - var(--clip-inset)) calc(var(--clip-inset) + var(--clip-radius)) with
+            calc(100% - var(--clip-inset) - var(--clip-bend)) var(--clip-inset) /
+            calc(100% - var(--clip-inset)) calc(var(--clip-inset) + var(--clip-bend)),
+        vline to calc(100% - var(--clip-inset) - var(--clip-radius)),
+        curve to calc(100% - var(--clip-inset) - var(--clip-radius)) calc(100% - var(--clip-inset)) with
+            calc(100% - var(--clip-inset)) calc(100% - var(--clip-inset) - var(--clip-bend)) /
+            calc(100% - var(--clip-inset) - var(--clip-bend)) calc(100% - var(--clip-inset)),
+        hline to calc(var(--clip-inset) + var(--clip-radius)),
+        curve to var(--clip-inset) calc(100% - var(--clip-inset) - var(--clip-radius)) with
+            calc(var(--clip-inset) + var(--clip-bend)) calc(100% - var(--clip-inset)) / var(--clip-inset)
+            calc(100% - var(--clip-inset) - var(--clip-bend)),
+        vline to calc(var(--clip-inset) + var(--clip-radius)),
+        curve to calc(var(--clip-inset) + var(--clip-radius)) var(--clip-inset) with var(--clip-inset)
+            calc(var(--clip-inset) + var(--clip-bend)) / calc(var(--clip-inset) + var(--clip-bend))
+            var(--clip-inset),
+        close
+    );
+}
+
 @utility ink-soft {
     opacity: var(--tone-soft);
 }
@@ -97,12 +123,10 @@
 @utility tinted {
     --tint-glow: oklch(
         from var(--tint, var(--tint-rest-glow)) var(--tint-lightness)
-            min(c * var(--tint-grey-fade), var(--tint-chroma)) h / 12%
+            min(c* var(--tint-grey-fade), var(--tint-chroma)) h / 12%
     );
     --tint-plate: linear-gradient(var(--tint-glow) 0 0), var(--color-surface);
-    --tint-ink: oklch(
-        from var(--tint, var(--tint-rest-ink)) clamp(0.85, l, 0.9) max(calc(c * 0.55), 0.015) h
-    );
+    --tint-ink: oklch(from var(--tint, var(--tint-rest-ink)) clamp(0.85, l, 0.9) max(calc(c* 0.55), 0.015) h);
 }
 
 @utility icon-host {
@@ -163,6 +187,7 @@
     margin-inline: 0.5em;
     vertical-align: middle;
     border-radius: calc(var(--stroke) / 2);
+    corner-shape: round;
     background: currentColor;
 }
 

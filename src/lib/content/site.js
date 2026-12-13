@@ -6,9 +6,9 @@ export const site = {
     share_title: 'hedwy. graphic and visual design',
     share_image: '/share.png',
     description:
-        "Every project has a feeling it's reaching for. I help that feeling become visible - in web, game UIs, branding, and anywhere else",
+        'Projects are like people, looking for a place to feel like home. I design their homes - in web, game UIs, branding, and anywhere else',
     name: 'Danya Hedwy',
-    role: 'graphic & product designer',
+    role: 'visual designer, design engineer',
     signature: 'hedwy',
     avatar: '/avatar.png',
     email: 'itshedwy@icloud.com',
@@ -16,13 +16,11 @@ export const site = {
     resume_label: 'check résumé',
     call_to_action: 'have a role in mind?',
     intro: [
-        { text: 'Every project has a feeling ' },
-        { text: "it's reaching for.", faint: true },
-        { text: ' I make that feeling visible ' },
-        { text: 'with motion, patterns and textures, lights and shadows -', faint: true },
-        { text: ' in web, game UIs, branding' },
+        { text: 'Projects are like people' },
+        { text: ', looking for a place to feel like home.', faint: true },
+        { text: ' I design their homes - in web, game UIs, branding' },
         { text: ', and anywhere ', faint: true },
-        { text: 'else ', faint: true, image: '/smile.gif' },
+        { text: 'else ', faint: true, image: '/tree.webp', backdrop: '/fireworks.webp' },
     ],
     not_found: [
         [{ text: 'Whoops! ' }, { text: "That's a four o' four", faint: true }],
@@ -42,7 +40,7 @@ export const site = {
     contact: { id: 'contacts', label: 'contact me' },
     socials: [
         { label: 'telegram', href: 'https://t.me/ywdeh' },
-        { label: 'instagram', href: 'https://instagram.com/just.hedwy' },
+        { label: 'instagram', href: 'https://instagram.com/hedwy.art' },
         { label: 'linkedin', href: 'https://linkedin.com/in/hedwy' },
         { label: 'dribbble', href: 'https://dribbble.com/hedwy' },
         { label: 'github', href: 'https://github.com/ywdeh' },

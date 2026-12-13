@@ -333,6 +333,7 @@
     .vinyl {
         inset: var(--disc-gap);
         border-radius: 50%;
+        corner-shape: round;
         background:
             radial-gradient(circle, transparent 30%, var(--vinyl-ring) 31%, transparent 33%),
             repeating-radial-gradient(

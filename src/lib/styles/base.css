@@ -21,6 +21,16 @@
         cursor: inherit;
     }
 
+    *,
+    ::before,
+    ::after {
+        corner-shape: squircle;
+    }
+
+    .rounded-full {
+        corner-shape: round;
+    }
+
     * {
         scroll-margin-top: 2.5rem;
         scrollbar-width: thin;

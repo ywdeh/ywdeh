@@ -1,8 +1,8 @@
 import { reduced_motion } from './timing.js';
 
-const PAGE = { duration: 0.7, ease: 'power2.inOut' };
-const CONTENT = { duration: 0.5, ease: 'power2.inOut' };
-const LINES = { y: 30, delay: 0.2, stagger: 0.1, ease: 'power1.inOut' };
+const PAGE = { duration: 0.55, ease: 'power2.out' };
+const CONTENT = { duration: 0.45, delay: 0.5, ease: 'power2.out' };
+const LINES = { y: 28, duration: 0.6, delay: 0.15, stagger: 0.08, ease: 'power3.out' };
 
 export function reveal_intro({ page, identity, text, content, ready }) {
     let disposed = false;
@@ -39,15 +39,14 @@ export function reveal_intro({ page, identity, text, content, ready }) {
                     split = SplitText.create(text, {
                         type: 'lines',
                         autoSplit: true,
-                        onSplit: (self) =>
-                            gsap.from(self.lines, {
+                        onSplit: (self) => {
+                            reveal_content();
+                            return gsap.from(self.lines, {
                                 opacity: 0,
                                 ...LINES,
-                                onComplete: () => {
-                                    self.revert();
-                                    reveal_content();
-                                },
-                            }),
+                                onComplete: () => self.revert(),
+                            });
+                        },
                     });
                 }, page);
             })

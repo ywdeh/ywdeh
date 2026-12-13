@@ -2,8 +2,7 @@
     import { fly, slide } from 'svelte/transition';
     import { cubicOut } from 'svelte/easing';
     import { innerHeight, innerWidth } from 'svelte/reactivity/window';
-    import { press } from '$lib/actions/press.js';
-    import { track } from '$lib/analytics/track.js';
+    import { press } from '$lib/actions/press.js';    import { track } from '$lib/analytics/track.js';
     import { events } from '$lib/content/events.js';
     import { labels } from '$lib/content/labels.js';
     import { site } from '$lib/content/site.js';
@@ -218,8 +217,7 @@
             style:--tint={menu.tint || undefined}
             role="menu"
             tabindex="-1"
-            bind:this={el}
-            bind:offsetWidth={width}
+            bind:this={el}            bind:offsetWidth={width}
             bind:offsetHeight={height}
             style:left="{left}px"
             style:top="{top}px"
@@ -404,6 +402,7 @@
         height: var(--stroke);
         margin: var(--menu-pad) var(--spacing-control);
         border-radius: var(--stroke);
+        corner-shape: round;
         background: currentColor;
         opacity: var(--tone-line);
     }

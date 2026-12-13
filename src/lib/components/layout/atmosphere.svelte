@@ -26,7 +26,7 @@
         inset: 0;
         z-index: var(--layer-grain);
         pointer-events: none;
-        background: url(/noise.gif) repeat;
+        background: url(/noise.webp) repeat;
         opacity: var(--tone-grain);
         mix-blend-mode: overlay;
     }

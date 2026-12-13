@@ -91,7 +91,7 @@
             onpointercancel={release}
             onlostpointercapture={release}
             onclick={(event) => can_open(event) && context.open(viewport.querySelectorAll('img')[active])}
-            class="viewport relative flex w-full touch-pan-y overflow-hidden rounded-card bg-placeholder"
+            class="viewport squircle-clip relative flex w-full touch-pan-y overflow-hidden rounded-card bg-placeholder"
             class:is_held={held}
             class:is_dragging={dragging}
             style:height
@@ -141,7 +141,7 @@
                     class="thumb tinted own_outline relative isolate flex aspect-4/3 h-14 shrink-0 rounded-card md:h-18"
                 >
                     <span
-                        class="thumb_frame relative level-raised block size-full overflow-hidden rounded-card bg-placeholder"
+                        class="thumb_frame squircle-clip relative level-raised block size-full overflow-hidden rounded-card bg-placeholder"
                     >
                         <img
                             {src}
@@ -159,16 +159,12 @@
 </div>
 
 <style>
-    .viewport {
-        clip-path: inset(0 round var(--radius-card));
-    }
-
     .viewport.is_dragging {
         cursor: grabbing;
     }
 
     .viewport:is(.is_held, :global(.is_pressed)) {
-        clip-path: inset(var(--press-inset) round var(--radius-card));
+        --clip-inset: var(--press-inset);
     }
 
     .viewport:is(.is_held, :global(.is_pressed)) .track {
@@ -197,7 +193,7 @@
         position: absolute;
         inset: calc(-1 * var(--outline-thumb));
         z-index: var(--level-base);
-        border-radius: calc(var(--radius-card) + var(--outline-thumb));
+        border-radius: calc(var(--radius-card) + var(--outline-thumb) * var(--squircle-offset));
         background: var(--tint-glow);
         opacity: 0;
         pointer-events: none;
@@ -219,12 +215,8 @@
         inset: calc(var(--press-inset) - var(--outline-thumb));
     }
 
-    .thumb_frame {
-        clip-path: inset(0 round var(--radius-card));
-    }
-
     .thumb:is(:active, :global(.is_pressed)) .thumb_frame {
-        clip-path: inset(var(--press-inset) round var(--radius-card));
+        --clip-inset: var(--press-inset);
     }
 
     .thumb:is(:active, :global(.is_pressed)) img {
