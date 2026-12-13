@@ -15,7 +15,6 @@
         event: [events.contact, { method: 'email copy', page: location.pathname }],
     }));
 
-
     $effect(() => () => email.destroy());
 </script>
 

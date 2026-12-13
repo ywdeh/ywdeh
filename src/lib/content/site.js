@@ -40,10 +40,11 @@ export const site = {
     contact: { id: 'contacts', label: 'contact me' },
     socials: [
         { label: 'telegram', href: 'https://t.me/ywdeh' },
-        { label: 'instagram', href: 'https://instagram.com/hedwy.art' },
         { label: 'linkedin', href: 'https://linkedin.com/in/hedwy' },
-        { label: 'dribbble', href: 'https://dribbble.com/hedwy' },
         { label: 'github', href: 'https://github.com/ywdeh' },
+        { label: 'dribbble', href: 'https://dribbble.com/hedwy' },
+        { label: 'instagram', href: 'https://instagram.com/hedwy.art' },
+        { label: 'youtube', href: 'https://youtube.com/@hedwy' },
     ],
 };
 
