@@ -12,13 +12,31 @@
     let width = $state(0);
     const rows = $derived(width >= WIDE_FROM ? gallery_rows.wide : gallery_rows.compact);
 
+    const ratio = (name) => {
+        const { src } = gallery_item(name);
+        const info = image_info(src);
+        return info.width / info.height;
+    };
+    const total = (names) => names.reduce((sum, name) => sum + ratio(name), 0);
+
+    function row_width(index) {
+        if (index === 0 || index < rows.length - 1) return null;
+        const above = rows[index - 1];
+        const here = rows[index];
+        const gaps_above = above.length - 1;
+        const gaps_here = here.length - 1;
+        const height = `(100% - ${gaps_above} * var(--spacing-grid)) / ${total(above)}`;
+        return `min(100%, ${height} * ${total(here)} + ${gaps_here} * var(--spacing-grid))`;
+    }
+
     export const cell = (name) => root?.querySelector(`[data-picture="${name}"]`) ?? null;
     export const image = (name) => cell(name)?.querySelector('img') ?? null;
 </script>
 
 <div bind:this={root} class="gallery flex flex-col gap-grid" bind:clientWidth={width}>
     {#each rows as names, row (row)}
-        <div class="row flex items-start gap-grid">
+        {@const last_width = row_width(row)}
+        <div class="row flex items-start gap-grid" style:width={last_width && `calc(${last_width})`}>
             {#each names as name (name)}
                 {@const item = gallery_item(name)}
                 {@const info = image_info(item.src)}
@@ -36,7 +54,10 @@
                     client={entry.client}
                     preload={() => preload_image(item.full ?? item.src)}
                     onclick={() => open(name)}
-                    menu={menus.picture(name, { open: () => open(name), open_case: () => open_case(item.slug) })}
+                    menu={menus.picture(name, {
+                        open: () => open(name),
+                        open_case: () => open_case(item.slug),
+                    })}
                 />
             {/each}
         </div>
@@ -56,6 +77,7 @@
     @container (width < 40rem) {
         .row {
             flex-direction: column;
+            width: 100% !important;
         }
 
         .row > :global(.gallery_item) {

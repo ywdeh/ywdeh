@@ -7,6 +7,7 @@ const PICTURE = /\.(webp|png|jpe?g|gif|avif)$/i;
 const WIDTHS = [640, 960, 1280, 1920];
 const ANIMATION_WIDTHS = [480, 960];
 const PIXEL_ART = /^\/pixel_icons_pack\//;
+const LOSSLESS = /^\/posters\/cant_stand\./;
 const folders = ['projects', ...Object.keys(cases)].filter((folder) => existsSync(`static/${folder}`));
 const COLOR_SAMPLE = 128;
 const HUE_BINS = 12;
@@ -86,7 +87,7 @@ async function variants_of(src, original_width, animated) {
         mkdirSync(file.slice(0, file.lastIndexOf('/')), { recursive: true });
         await sharp(`static${src}`, { animated })
             .resize({ width })
-            .webp({ quality: animated ? 80 : 88 })
+            .webp(LOSSLESS.test(src) ? { lossless: true } : { quality: animated ? 80 : 88 })
             .toFile(file);
     }
     return made;

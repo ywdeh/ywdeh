@@ -43,6 +43,7 @@ export const manifest = {
     "/blue_animation/blue.webp": {"width":1258,"height":851,"color":"#b2c2dc","variants":[["/sizes/blue_animation/blue-640.webp",640],["/sizes/blue_animation/blue-960.webp",960]]},
     "/blue_animation/blue_animated.webp": {"width":1258,"height":852,"color":"#afbfdc","variants":[["/sizes/blue_animation/blue_animated-480.webp",480],["/sizes/blue_animation/blue_animated-960.webp",960]]},
     "/thats_what_journey_means/pride.png": {"width":1600,"height":1200,"color":"#282946","variants":[["/sizes/thats_what_journey_means/pride-640.webp",640],["/sizes/thats_what_journey_means/pride-960.webp",960],["/sizes/thats_what_journey_means/pride-1280.webp",1280]]},
+    "/posters/cant_stand.png": {"width":2038,"height":1440,"color":"#15253a","variants":[["/sizes/posters/cant_stand-640.webp",640],["/sizes/posters/cant_stand-960.webp",960],["/sizes/posters/cant_stand-1280.webp",1280],["/sizes/posters/cant_stand-1920.webp",1920]]},
     "/morroworld/features.webp": {"width":2400,"height":1339,"color":"#2d2f13"},
     "/morroworld/landing.webp": {"width":1905,"height":1429,"color":"#312808","variants":[["/sizes/morroworld/landing-640.webp",640],["/sizes/morroworld/landing-960.webp",960],["/sizes/morroworld/landing-1280.webp",1280]]},
     "/morroworld/login.webp": {"width":1920,"height":1315,"color":"#372f0f"},

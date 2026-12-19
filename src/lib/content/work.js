@@ -54,6 +54,11 @@ export const cases = {
         client: 'personal',
         alt: "that's what journey means in holographic letters on a starry night",
     },
+    posters: {
+        title: 'poster designs',
+        client: 'personal',
+        alt: "can't stand what i stand on poster, a scanned earth in glitchy blue and grey",
+    },
     morroworld: {
         title: 'fantasy website design',
         client: 'MorroWorld',
@@ -87,7 +92,12 @@ export const selected_work = [
 ];
 
 export const gallery = [
-    { slug: 'thats_what_journey_means', src: '/thats_what_journey_means/pride.png' },
+    { slug: 'posters', src: '/posters/cant_stand.png' },
+    {
+        slug: 'posters',
+        src: '/thats_what_journey_means/pride.png',
+        alt: "that's what journey means in holographic letters on a starry night",
+    },
     { slug: 'sq', src: '/sq/sq_heart.webp' },
     { slug: 'daloras', src: '/daloras/daloras_cards.webp' },
     {
@@ -108,12 +118,14 @@ export const gallery = [
 
 export const gallery_rows = {
     wide: [
-        ['pride', 'sq_heart', 'daloras_cards', 'sneakers_photos', 'sneakers_logo'],
-        ['sneakers_banner', 'dino_logo', 'blue', 'portfolio_kit'],
+        ['cant_stand', 'pride', 'sq_heart', 'daloras_cards'],
+        ['sneakers_photos', 'sneakers_logo', 'sneakers_banner'],
+        ['dino_logo', 'blue', 'portfolio_kit'],
     ],
     compact: [
-        ['pride', 'sq_heart', 'daloras_cards'],
-        ['sneakers_banner', 'dino_logo'],
-        ['sneakers_photos', 'sneakers_logo', 'blue', 'portfolio_kit'],
+        ['cant_stand', 'pride'],
+        ['sq_heart', 'daloras_cards'],
+        ['sneakers_photos', 'sneakers_logo', 'sneakers_banner'],
+        ['dino_logo', 'blue', 'portfolio_kit'],
     ],
 };
